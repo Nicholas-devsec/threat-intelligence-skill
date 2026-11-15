@@ -1,1 +1,1 @@
-# proveme.ai-for-sale-code
+# security_daily_news_skill
