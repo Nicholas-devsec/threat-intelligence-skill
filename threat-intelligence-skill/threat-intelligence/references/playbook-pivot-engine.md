@@ -84,6 +84,7 @@ Generate and run each; log which form hit.
 ## 5. Exit gate (required before any "Unknown", "no public mentions", or downgrade)
 All must be true, and the ledger must show it:
 - [ ] At least **8 distinct hypothesis-driven queries**, spanning at least **3 engines/sources** (the search tool counts as one; add direct fetches such as urlscan, OTX, TweetFeed, vendor blogs).
+- [ ] No source is recorded as unreachable/blocked unless the full fallback ladder in SKILL.md (direct fetch, same-source alternate pages, `site:` search) was tried and each rung refused. A single robots/bot-block refusal does not count.
 - [ ] Defanged **and** partially-defanged forms searched.
 - [ ] If the indicator is a shared-platform tenant: tenant-name-only and path/filename queries run.
 - [ ] Every Step 1-3 fact in section 2's tables has a ledger row (pivoted or marked "no value").

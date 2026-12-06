@@ -16,11 +16,14 @@ This skill assumes an agent in a chat product, **not** a terminal. Assume only:
 
 Not available: shell tools (`dig`, `whois`, `nmap`, `openssl`, `curl`), raw DNS/TCP, API keys or secret storage, submitting scans, running a sandbox. Never ask the user to paste API keys or credentials into the chat.
 
-Every step below must be done with those means. When a source can't be reached, use this fallback ladder, and say which rung you used:
+Every step below must be done with those means. When a source can't be reached, **you must work down this fallback ladder; one refusal never ends the attempt.** Say which rung you used:
 1. Fetch the source's public API/page directly.
-2. Web-search `site:<source> "<indicator>"` and read the snippet/cached page.
-3. **User-assisted:** give the user the exact URL or command to run themselves, and ask them to paste the output (see `references/sources.md`, "User-assisted lookups").
-4. Record the source as **not queried**.
+2. **Same-source alternates:** the source's regular human-facing page (e.g. `https://urlscan.io/domain/{d}`, `https://urlscan.io/ip/{ip}`, individual `/result/{uuid}/` pages), its other URL forms, and any mirror.
+3. Web-search `site:<source> "<indicator>"` and read the snippet/cached page.
+4. **User-assisted:** give the user the exact URL or command to run themselves, and ask them to paste the output (see `references/sources.md`, "User-assisted lookups").
+5. Record the source as **not queried**.
+
+**A refusal is not a result.** A tool refusal (robots.txt rules, bot-block, 403/429, captcha, JS-wall, timeout, "cannot fetch") on the primary fetch is a signal to **go to the next rung immediately, not to stop or report the source as unreachable.** (Example failure: the fetch tool refused urlscan's API URL because of robots rules, the agent reported urlscan "not reachable" without trying the normal domain page or `site:urlscan.io` search, and both worked.) A source may be marked unreachable / not queried **only after rungs 1-3 have each been tried and refused**, and the report must list what was tried per rung (e.g. "urlscan: API refused (robots); /domain page refused; site: search returned nothing -> user-assisted URL given"). Never write "not reachable", "blocked", or "unavailable" for a source based on rung 1 alone.
 
 ## Core principles
 
