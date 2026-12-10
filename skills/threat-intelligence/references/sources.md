@@ -1,4 +1,4 @@
-# Source Catalog (chat-interface edition)
+# Source Catalog
 
 Legend for **How**:
 - **Fetch**: keyless public GET URL returning data. Use the web fetch tool.
@@ -21,7 +21,7 @@ Legend for **How**:
 | GreyNoise | Page | `https://viz.greynoise.io/ip/{ip}` | Scanner/noise vs. RIOT benign service (JS-heavy; may need User) |
 | AbuseIPDB | Page | `https://www.abuseipdb.com/check/{ip}` | Abuse reports, categories, dates (often Cloudflare-blocked; may need User) |
 | AlienVault OTX | Fetch (try; may require key) | `https://otx.alienvault.com/api/v1/indicators/IPv4/{ip}/general` | Pulses/campaign links; fallback `https://otx.alienvault.com/indicator/ip/{ip}` |
-| Spamhaus / DNSBLs | User | web checker: `https://check.spamhaus.org/results?query={ip}` | Not DNS-queryable from chat; weak signal anyway |
+| Spamhaus / DNSBLs | User | web checker: `https://check.spamhaus.org/results?query={ip}` | Needs a DNS query, which this skill does not make; weak signal anyway |
 | VirusTotal | User (or search snippets) | `https://www.virustotal.com/gui/ip-address/{ip}` | Multi-engine verdicts, communicating files |
 | bgp.he.net | Page | `https://bgp.he.net/ip/{ip}` | ASN/prefix, upstreams, hosting reputation context |
 
@@ -55,7 +55,7 @@ Legend for **How**:
 | MITRE ATT&CK | Fetch | `https://attack.mitre.org/techniques/{Txxxx}/` ; STIX at github.com/mitre-attack/attack-stix-data | Technique/group mapping |
 
 ## TweetFeed details (tweetfeed.live)
-Community IOC aggregator: researchers post IOCs (URLs, domains, IPs, MD5, SHA256) on X/Twitter, and TweetFeed collects, tags, and serves them. It gives a chat agent **structured access to X/Twitter IOC posts without needing X login or scraping**, which closes the biggest gap in the open-web research step (`playbook-external-research.md`).
+Community IOC aggregator: researchers post IOCs (URLs, domains, IPs, MD5, SHA256) on X/Twitter, and TweetFeed collects, tags, and serves them. It gives an agent **structured access to X/Twitter IOC posts without needing X login or scraping**, which closes the biggest gap in the open-web research step (`playbook-external-research.md`).
 
 - **Auth:** none. **Method:** plain GET. Verified 2026-12-04 to return data via simple HTTP GET.
 - **Cost/limits:** free, CC0 data, no hard rate limit; be polite (no loops).

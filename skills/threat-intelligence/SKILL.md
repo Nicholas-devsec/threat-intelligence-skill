@@ -1,20 +1,22 @@
 ---
 name: threat-intelligence
-description: Structured methodology for deciding whether a domain, IP address, or file hash (MD5/SHA1/SHA256) is malicious. Use when a user asks "is this malicious/safe/suspicious", wants an IOC checked, enriched, triaged, or pivoted on, or pastes indicators from an alert, phishing email, or log. Designed for chat interfaces (claude.ai, ChatGPT): uses only web search, page fetch, and user-assisted lookups, no local shell or API keys. Covers source selection, corroboration rules, deep external research, verdict scoring, and reporting.
+description: "Structured methodology for deciding whether a domain, IP address, or file hash (MD5/SHA1/SHA256) is malicious. Use when a user asks 'is this malicious/safe/suspicious', wants an IOC checked, enriched, triaged, or pivoted on, or pastes indicators from an alert, phishing email, or log. Works in any AI assistant or coding agent using web search, page fetch, and user-assisted lookups; no API keys needed. Covers source selection, corroboration rules, deep external research, verdict scoring, and reporting."
 ---
 
 # Threat Intelligence: Is This Indicator Malicious?
 
 Goal: give the user an **evidence-backed verdict with a confidence level**, not a single vendor score.
 
-## Capability model (chat interface)
+## Capability model
 
-This skill assumes an agent in a chat product, **not** a terminal. Assume only:
+This skill is host-neutral: it names capabilities, not products or tool names. Map each one to whatever your host provides. Assume only:
 - **Web search** (the main workhorse) and **web page fetch** (public GET URLs; may fail on JS-heavy, login-walled, or bot-blocked pages).
 - Optionally a **code/analysis tool** (usually no internet): good for parsing pasted data, defanging, hash-type detection, entropy/string checks on uploaded files. Never to execute samples.
 - **User paste/upload**: the user can run things for you and paste results.
 
-Not available: shell tools (`dig`, `whois`, `nmap`, `openssl`, `curl`), raw DNS/TCP, API keys or secret storage, submitting scans, running a sandbox. Never ask the user to paste API keys or credentials into the chat.
+If your host has no web search or page fetch, say so and rely on user-assisted lookups. Never substitute training-data recall for a lookup.
+
+Do not rely on API keys or secret storage, submitting scans, or running a sandbox. Even if your host has a shell (coding agents often do), never point `dig`, `whois`, `nmap`, `openssl`, `curl`, or any other network tool at the indicator: that touches it (principle 5). A shell may only GET the third-party sources in `references/sources.md` and parse data locally. Never ask the user to paste API keys or credentials into the chat.
 
 Every step below must be done with those means. When a source can't be reached, **you must work down this fallback ladder; one refusal never ends the attempt.** Say which rung you used:
 1. Fetch the source's public API/page directly.
@@ -31,7 +33,7 @@ Every step below must be done with those means. When a source can't be reached, 
 2. **Absence of evidence is not safety.** "Not found" means *unknown*, never *clean*.
 3. **Context beats reputation.** Shared hosting, CDNs, cloud IPs, scanners, and sinkholes all produce misleading hits. Ask what the indicator *did*, where it was seen, and when.
 4. **Indicators age.** IPs and domains get reassigned; check first-seen/last-seen dates.
-5. **Never touch the indicator.** Do not fetch, browse to, or probe the suspect domain/IP/URL, and never open links to it from untrusted posts. Fetching tips off the actor, can trigger malware delivery or logging of your fetcher, and is out of scope for a chat agent. Use only third-party sources that *describe* the indicator. If a live look would help (e.g., victim-gated TDS, phishing kit), tell the user and suggest a public sandbox (urlscan private scan, ANY.RUN, Triage) that **they** run, then analyze the report they paste back.
+5. **Never touch the indicator.** Do not fetch, browse to, or probe the suspect domain/IP/URL, and never open links to it from untrusted posts. Fetching tips off the actor, can trigger malware delivery or logging of your fetcher, and is out of scope for this skill. Use only third-party sources that *describe* the indicator. If a live look would help (e.g., victim-gated TDS, phishing kit), tell the user and suggest a public sandbox (urlscan private scan, ANY.RUN, Triage) that **they** run, then analyze the report they paste back.
 6. **Label every claim**: *observed* (source says so), *inferred* (you reasoned), *unknown*.
 7. **Don't leak sensitive data.** Query only the indicator. Never send internal hostnames, user data, or private files to third-party services; uploading a sample to VirusTotal makes it public. Ask first.
 
