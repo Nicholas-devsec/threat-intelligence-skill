@@ -33,13 +33,13 @@ For one project only, copy the folder into that repository's `.claude/skills/` (
 `SKILL.md` at the root of the ZIP (Microsoft Copilot expects this):
 
 ```bash
-(cd skills/threat-intelligence && zip -r ../../threat-intelligence.zip .)
+(cd skills/threat-intelligence && zip -r ~/threat-intelligence.zip .)
 ```
 
 claude.ai expects the folder itself inside the ZIP:
 
 ```bash
-(cd skills && zip -r ../threat-intelligence-claude.zip threat-intelligence)
+(cd skills && zip -r ~/threat-intelligence-claude.zip threat-intelligence)
 ```
 
 Skill support in hosted products depends on your plan and admin settings. Without web search in the host, the skill can only guide you through manual lookups.
