@@ -8,8 +8,6 @@ An [Agent Skill](https://agentskills.io) that gives an AI assistant a structured
 skills/threat-intelligence/   the skill (the only folder you need)
   SKILL.md                    workflow, principles, false-positive traps
   references/                 source catalog, per-type playbooks, verdict rubric
-.agents/skills/               link to the skill, for Codex and GitHub Copilot in this repo
-.claude/skills/               link to the skill, for Claude Code in this repo
 ```
 
 ## Install
