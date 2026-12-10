@@ -32,7 +32,7 @@ Most platforms can't be queried directly without login, so use **search-engine o
 - Read comments, not just titles: IOCs often live in replies. Look for "got this alert", "is this malicious", "found in logs" threads.
 
 ### X / Twitter
-- **First, query TweetFeed** (`sources.md`, "TweetFeed details"): `https://api.tweetfeed.live/v1/ioc?value={IOC}`. It indexes researchers' IOC posts with plain GET and no login, so it works where X search doesn't. Then open the cited tweet links via search snippets for context.
+- TweetFeed (`sources.md`) covers IOC posts on X without a login.
 - Engines: `site:x.com "IOC"`, `site:twitter.com "IOC"`.
 - Direct: `https://x.com/search?q="IOC"&f=live` (login wall is common; use a browser tool only if the user has enabled one; otherwise rely on search snippets or ask the user to search and paste).
 - High-value author types: malware trackers, C2 hunters, threat-feed accounts, vendor research accounts, abuse.ch/URLhaus-style bots. Defanged forms are essential here.
